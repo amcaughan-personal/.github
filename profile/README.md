@@ -21,11 +21,12 @@ synthetic data API       hourly ingest to S3       dbt models + dashboard
 
 A shared EKS cluster for a small data team, run the way a platform team would run it: brought up from a GitHub workflow you approve, and taken down every night so it costs nothing while unused.
 
-| Repository | What it is |
-|---|---|
-| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | The cluster and what it runs. Terraform creates EKS, Karpenter and Argo CD; Argo CD installs everything else from git; Karpenter adds spot nodes as pods need them and removes them when they empty. A scoped IAM role brings clusters up and down from CI, and a teardown script checks nothing is left behind |
-| [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | In progress: Airflow pipelines on that cluster, each task its own pod, pulling from the data-simulator API into S3 and Athena |
+| Repository | What it is | See it |
+|---|---|---|
+| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | The cluster and what it runs. Terraform creates EKS, Karpenter and Argo CD; Argo CD installs everything else from git; Karpenter adds spot nodes as pods need them and removes them when they empty. Prometheus, Grafana and Alertmanager read each team's own metrics, alert rules and dashboards from its namespace. A scoped IAM role brings clusters up and down from CI, and a teardown script checks nothing is left behind | [Design decisions](https://github.com/amcaughan-personal/eks-platform/blob/main/docs/design-decisions.md) |
+| [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | The platform's first tenant: a grocery chain's sales, freezer and chiller sensors (every 5 minutes) and stock, from the data-simulator API into S3, modelled with dbt on Athena, and joined up by store. Its own Airflow on the cluster, each task its own pod; dbt runs when its data lands (Airflow assets); alerts when a feed falls behind | [Design decisions](https://github.com/amcaughan-personal/data-pipelines/blob/main/docs/design-decisions.md) |
 
+## The foundations
 
 | Repository | What it is |
 |---|---|
