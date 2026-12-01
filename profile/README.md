@@ -2,29 +2,35 @@
 
 Aaron McAughan's projects: infrastructure, data pipelines and analytics on AWS, built and run the way a small platform team would run them.
 
-## The projects
+## At a glance
 
-One data flow, end to end, each stage in its own repository:
+| Project | Status | What it is |
+|---|---|---|
+| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | **On demand**: brought up when approved, taken down nightly | A shared Kubernetes (EKS) cluster that teams onboard onto |
+| [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | **Active**, runs on the cluster | Airflow and dbt pipelines for a grocery chain's sales, freezer sensors and stock |
+| [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) | **Live** | The public synthetic-data API every pipeline here pulls from |
+| [data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) and [data-simulator-analytics](https://github.com/amcaughan-personal/data-simulator-analytics) | **Paused**: AWS resources torn down | An earlier, serverless version of a pipeline (Lambda) |
+| [personal-infra](https://github.com/amcaughan-personal/personal-infra), [shared-workflows](https://github.com/amcaughan-personal/shared-workflows), [dev-environment](https://github.com/amcaughan-personal/dev-environment), [repo-template](https://github.com/amcaughan-personal/repo-template) | **Active** | The foundations every project stands on: AWS account, CI, dev container |
+
+## The data platform on Kubernetes
 
 ```
-data-simulator-api  ──►  data-simulator-elt  ──►  data-simulator-analytics
-synthetic data API       hourly ingest to S3       dbt models + dashboard
+data-simulator-api ──► data-pipelines (Airflow, ingest, dbt) ──► S3 + Athena
+                       └─ runs as a tenant on eks-platform (EKS, Karpenter, Argo CD)
 ```
 
-| Repository | What it is | See it |
+| Repository | What it is | Read more |
 |---|---|---|
-| [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) | A public API that generates realistic synthetic data from a spec: tables or an endless time-windowed stream. FastAPI on Lambda behind CloudFront and WAF, staging then canary deploys to production | [API reference](https://amcaughan-personal.github.io/data-simulator-api/) |
-| [data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) | Pulls the API's payments feed every hour into S3 as raw JSON, with catch-up after failures and a contract check on the response, queryable in Athena | [Design decisions](https://github.com/amcaughan-personal/data-simulator-elt/blob/main/docs/design-decisions.md) |
-| [data-simulator-analytics](https://github.com/amcaughan-personal/data-simulator-analytics) | dbt models on Athena (bronze, silver, gold) over the raw data, run daily in a container Lambda, feeding a static dashboard | [Dashboard](https://amcaughan-personal.github.io/data-simulator-analytics/) |
+| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | Terraform creates EKS, Karpenter and Argo CD; Argo CD installs everything else from git. Karpenter adds spot nodes (Graviton or x86) as pods need them and removes them when they empty. A team onboards with one folder: a namespace, a budget, network isolation and AWS roles through Pod Identity. Postgres (CloudNativePG) and monitoring (Prometheus, Grafana, Alertmanager) are shared, and each team brings its own metrics, alerts and dashboards. The cluster comes up from a GitHub workflow you approve; a teardown checks nothing is left behind | [Design decisions](https://github.com/amcaughan-personal/eks-platform/blob/main/docs/design-decisions.md) |
+| [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | The platform's first tenant, with its own Airflow. Three pipelines for one grocery chain, joined up by store: sales (hourly), freezer and chiller sensors (every 5 minutes) and stock (daily). Each pipeline is one YAML file. Ingest lands raw data in S3, and dbt models it on Athena (bronze, silver, gold) whenever new data lands. A store overview reads all three pipelines. Alerts fire when a feed falls behind | [Design decisions](https://github.com/amcaughan-personal/data-pipelines/blob/main/docs/design-decisions.md) |
 
-## The Kubernetes platform
+## The synthetic data API
 
-A shared EKS cluster for a small data team, run the way a platform team would run it: brought up from a GitHub workflow you approve, and taken down every night so it costs nothing while unused.
+[data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) generates realistic synthetic data from a spec: you describe the columns and distributions, and get tables or an endless stream fetched window by window, with labelled anomalies. FastAPI on Lambda behind CloudFront and WAF, deployed to staging, then by canary to production. [API reference](https://amcaughan-personal.github.io/data-simulator-api/).
 
-| Repository | What it is | See it |
-|---|---|---|
-| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | The cluster and what it runs. Terraform creates EKS, Karpenter and Argo CD; Argo CD installs everything else from git; Karpenter adds spot nodes as pods need them and removes them when they empty. Prometheus, Grafana and Alertmanager read each team's own metrics, alert rules and dashboards from its namespace. A scoped IAM role brings clusters up and down from CI, and a teardown script checks nothing is left behind | [Design decisions](https://github.com/amcaughan-personal/eks-platform/blob/main/docs/design-decisions.md) |
-| [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | The platform's first tenant: a grocery chain's sales, freezer and chiller sensors (every 5 minutes) and stock, from the data-simulator API into S3, modelled with dbt on Athena, and joined up by store. Its own Airflow on the cluster, each task its own pod; dbt runs when its data lands (Airflow assets); alerts when a feed falls behind | [Design decisions](https://github.com/amcaughan-personal/data-pipelines/blob/main/docs/design-decisions.md) |
+## Paused: the serverless pipeline
+
+[data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) pulled the API's payments feed hourly into S3 (Lambda), and [data-simulator-analytics](https://github.com/amcaughan-personal/data-simulator-analytics) modelled it with dbt in a container Lambda, feeding a [dashboard](https://amcaughan-personal.github.io/data-simulator-analytics/) that still shows its last build. Both are paused, with their AWS resources torn down to save cost, and each README says how to bring it back. data-pipelines does the same job on Kubernetes.
 
 ## The foundations
 
@@ -37,10 +43,10 @@ A shared EKS cluster for a small data team, run the way a platform team would ru
 
 ## How it's run
 
-- **Everything as code.** AWS infrastructure and GitHub settings (repositories, branch rules, required checks, deployment environments) are Terraform, managed with Terragrunt.
+- **Everything as code.** AWS infrastructure and GitHub settings (repositories, branch rules, required checks, deployment environments) are Terraform, managed with Terragrunt. The cluster's contents are git, applied by Argo CD.
 - **Pull requests only.** The main branch is protected in every repository, and changes merge when their checks pass. Pull requests that touch infrastructure get the Terraform plan posted as a comment.
-- **Infrastructure applied from CI.** Merging to main applies each project's infrastructure to dev, then to production after an approval. A daily drift check fails if AWS no longer matches main. The account baseline itself is applied by hand, so CI can never change its own permissions.
+- **Infrastructure applied from CI.** Merging to main applies each project's infrastructure, with production waiting for an approval; bringing up the cluster waits for one too. A daily drift check fails if AWS no longer matches main. The account baseline itself is applied by hand, so CI can never change its own permissions.
 - **Least-privilege CI.** GitHub Actions signs in to AWS with short-lived OIDC credentials (no stored keys), as a separate role for each job: read-only for plans, create-and-change but never delete for applies, and every role a project creates carries a permissions boundary.
-- **Deploys through CI.** Application code ships from main: staging or dev first, smoke-tested, then production.
+- **Deploys through CI.** Application code ships from main: the API through staging, then a canary to production; pipeline images are built for every commit, and the DAGs run the images of the commit they came from.
 - **Shared, pinned CI.** Common workflows live in one repository and are released as version tags. Projects pin them by commit, and Dependabot proposes updates.
 - **Security checks on every pull request:** Checkov, Trivy, Gitleaks and actionlint.
