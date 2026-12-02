@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   security:
-    uses: amcaughan-personal/shared-workflows/.github/workflows/security-scan.yml@f0f0d6e584ed0188191247c0e608893c9b12fe04 # v2.3.1
+    uses: amcaughan-personal/shared-workflows/.github/workflows/security-scan.yml@9675aefc76407c0bfe39e2020aa6e2d08fde221c # v2.9.0
     permissions:
       contents: read
       pull-requests: write # to comment when there are findings
