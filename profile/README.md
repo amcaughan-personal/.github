@@ -9,7 +9,7 @@ Aaron McAughan's projects: infrastructure, data pipelines and analytics on AWS, 
 | [eks-platform](https://github.com/amcaughan-personal/eks-platform) | **On demand**: brought up when approved, taken down nightly | A shared Kubernetes (EKS) cluster that teams onboard onto |
 | [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | **Active**, runs on the cluster | Airflow and dbt pipelines for a grocery chain's sales, freezer sensors and stock |
 | [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) | **Live** | The public synthetic-data API every pipeline here pulls from |
-| [self-hosted-ai](https://github.com/amcaughan-personal/self-hosted-ai) | **Early**: runs one task locally | A runner for AI agent tasks on any model, from Bedrock to open-weight models; running on the cluster is planned |
+| [self-hosted-ai](https://github.com/amcaughan-personal/self-hosted-ai) | **Working**: used from a laptop | Any AI agent on any model, switched with one flag: Bedrock, a laptop, or open models on a GPU rented for the session; running on the cluster is planned |
 | [data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) and [data-simulator-analytics](https://github.com/amcaughan-personal/data-simulator-analytics) | **Paused**: AWS resources torn down | An earlier, serverless version of a pipeline (Lambda) |
 | [personal-infra](https://github.com/amcaughan-personal/personal-infra), [shared-workflows](https://github.com/amcaughan-personal/shared-workflows), [dev-environment](https://github.com/amcaughan-personal/dev-environment), [repo-template](https://github.com/amcaughan-personal/repo-template) | **Active** | The foundations every project stands on: AWS account, CI, dev container |
 
