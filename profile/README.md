@@ -10,7 +10,7 @@ Aaron McAughan's projects: infrastructure, data pipelines and analytics on AWS, 
 | [data-pipelines](https://github.com/amcaughan-personal/data-pipelines) | **Active**, runs on the cluster | Airflow and dbt pipelines for a grocery chain's sales, freezer sensors and stock |
 | [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) | **Live** | The public synthetic-data API every pipeline here pulls from |
 | [self-hosted-ai](https://github.com/amcaughan-personal/self-hosted-ai) | **Working**: used from a laptop | Any AI agent on any model, switched with one flag: Bedrock, a laptop, or open models on a GPU rented for the session; running on the cluster is planned |
-| [data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) and [data-simulator-analytics](https://github.com/amcaughan-personal/data-simulator-analytics) | **Paused**: AWS resources torn down | An earlier, serverless version of a pipeline (Lambda) |
+| [demo-elt-analytics](https://github.com/amcaughan-personal/demo-elt-analytics) | **Paused**: AWS resources torn down | A serverless pipeline end to end: hourly ELT into S3, dbt models on Athena, and a [dashboard](https://amcaughan-personal.github.io/demo-elt-analytics/) |
 | [personal-infra](https://github.com/amcaughan-personal/personal-infra), [shared-workflows](https://github.com/amcaughan-personal/shared-workflows), [dev-environment](https://github.com/amcaughan-personal/dev-environment), [repo-template](https://github.com/amcaughan-personal/repo-template) | **Active** | The foundations every project stands on: AWS account, CI, dev container |
 
 ## The data platform on Kubernetes
@@ -29,9 +29,14 @@ data-simulator-api ──► data-pipelines (Airflow, ingest, dbt) ──► S3 
 
 [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) generates realistic synthetic data from a spec: you describe the columns and distributions, and get tables or an endless stream fetched window by window, with labelled anomalies. FastAPI on Lambda behind CloudFront and WAF, deployed to staging, then by canary to production. [API reference](https://amcaughan-personal.github.io/data-simulator-api/).
 
-## Paused: the serverless pipeline
+## The serverless pipeline
 
-[data-simulator-elt](https://github.com/amcaughan-personal/data-simulator-elt) pulled the API's payments feed hourly into S3 (Lambda), and [data-simulator-analytics](https://github.com/amcaughan-personal/data-simulator-analytics) modelled it with dbt in a container Lambda, feeding a [dashboard](https://amcaughan-personal.github.io/data-simulator-analytics/) that still shows its last build. Both are paused, with their AWS resources torn down to save cost, and each README says how to bring it back. data-pipelines does the same job on Kubernetes.
+[demo-elt-analytics](https://github.com/amcaughan-personal/demo-elt-analytics) takes the API's payments feed all the way to a [dashboard](https://amcaughan-personal.github.io/demo-elt-analytics/), with no servers and for under $1 a month. It has two halves, each with its own code, tests and docs:
+
+- **[Data engineering](https://github.com/amcaughan-personal/demo-elt-analytics/tree/main/elt)**: hourly, incremental ingest into S3 with Lambda. It catches up by itself after an outage and checks every response against a contract.
+- **[Analytics](https://github.com/amcaughan-personal/demo-elt-analytics/tree/main/analytics)**: tested dbt models on Athena (bronze, silver, gold), rebuilt daily.
+
+Its AWS resources are torn down to save cost, so the dashboard shows its last data; the README says how to bring it back. data-pipelines does the same job on Kubernetes.
 
 ## The foundations
 
