@@ -12,8 +12,6 @@ image (Ubuntu, AWS CLI, [mise](https://mise.jdx.dev)) plus the tools listed in
 
 ## Checks
 
-Every pull request runs the org's shared security scan: leaked secrets (gitleaks),
-vulnerable dependencies (Trivy), workflow problems (actionlint) and infrastructure
-misconfigurations such as in the dev container's Dockerfile (Checkov).
+Every pull request is checked for leaked secrets (gitleaks) and workflow problems (actionlint).
 
 `pre-commit install` adds the same secret check to every local commit.

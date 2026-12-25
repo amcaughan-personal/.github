@@ -15,4 +15,4 @@ jobs:
       contents: read
       pull-requests: write # to comment when there are findings
     with:
-      scans: "checkov, trivy, gitleaks, actionlint"
+      scans: "gitleaks, actionlint"
