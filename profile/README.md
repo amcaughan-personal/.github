@@ -2,6 +2,11 @@
 
 I build cloud platforms, data pipelines and the APIs around them, mostly on AWS with Python, Terraform and Kubernetes. The projects here connect: a synthetic-data API feeds the pipelines, the Airflow ones run on a Kubernetes platform I built, and it all ships through shared CI.
 
+These are my own projects, not a company's, but I build them to the standard I'd want at one. They come in two kinds:
+
+- **Demos** are realistic systems built end to end to show how I work: the Kubernetes platform, the data pipelines and the API. The businesses and their data are made up; the infrastructure, tests and deploys are real. Some are paused between uses to save cost.
+- **Personal** projects are what I use myself: my AWS and GitHub setup, AI tools, shared CI and development environment.
+
 **See it for yourself:** [try the live API](https://dugofbkmzxbl.cloudfront.net/docs) · [open the dashboard](https://amcaughan-personal.github.io/demo-elt-analytics/) · [read why the platform is built this way](https://github.com/amcaughan-personal/eks-platform/blob/main/docs/design-decisions.md)
 
 ## Highlights
@@ -22,45 +27,45 @@ I build cloud platforms, data pipelines and the APIs around them, mostly on AWS 
 
 `Python` `SQL` `Airflow` `dbt` `Athena` `Iceberg` `S3` `Glue`
 
-| Project | What it does | Status |
-|---|---|---|
-| [demo-eks-data-pipelines](https://github.com/amcaughan-personal/demo-eks-data-pipelines) | Sales, freezer sensors and stock for a 20-store grocery chain, joined to answer questions like how much stock was at risk when a freezer failed. Each pipeline is one YAML file, and models rebuild when new data lands | Paused to save cost |
-| [demo-elt-analytics](https://github.com/amcaughan-personal/demo-elt-analytics) | Card payments from an external API to a dashboard, including a fraud rule scored against labelled data | Paused; [dashboard](https://amcaughan-personal.github.io/demo-elt-analytics/) still up |
+| Project | Kind | What it does | Status |
+|---|---|---|---|
+| [demo-eks-data-pipelines](https://github.com/amcaughan-personal/demo-eks-data-pipelines) | Demo | Sales, freezer sensors and stock for a 20-store grocery chain, joined to answer questions like how much stock was at risk when a freezer failed. Each pipeline is one YAML file, and models rebuild when new data lands | Paused to save cost |
+| [demo-elt-analytics](https://github.com/amcaughan-personal/demo-elt-analytics) | Demo | Card payments from an external API to a dashboard, including a fraud rule scored against labelled data | Paused; [dashboard](https://amcaughan-personal.github.io/demo-elt-analytics/) still up |
 
 ### Cloud platform and infrastructure
 
 `AWS` `Kubernetes (EKS)` `Terraform` `Terragrunt` `Argo CD` `Karpenter` `Prometheus` `Grafana`
 
-| Project | What it does | Status |
-|---|---|---|
-| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | A shared cluster where each team gets its own namespace, budget, network isolation and AWS roles, on spot nodes that appear only when needed | On demand |
-| [personal-infra](https://github.com/amcaughan-personal/personal-infra) | The AWS accounts underneath: security alerts, cost guardrails, CI roles, and this GitHub organization's own settings | In use |
+| Project | Kind | What it does | Status |
+|---|---|---|---|
+| [eks-platform](https://github.com/amcaughan-personal/eks-platform) | Demo | A shared cluster where each team gets its own namespace, budget, network isolation and AWS roles, on spot nodes that appear only when needed | On demand |
+| [personal-infra](https://github.com/amcaughan-personal/personal-infra) | Personal | The AWS accounts underneath: security alerts, cost guardrails, CI roles, and this GitHub organization's own settings | In use |
 
 ### Backend and APIs
 
 `Python` `FastAPI` `Lambda` `CloudFront` `WAF`
 
-| Project | What it does | Status |
-|---|---|---|
-| [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) | Describe your columns and how they're distributed, and get realistic rows or an endless stream, with labelled anomalies. The same request and seed always return the same data | [Live](https://dugofbkmzxbl.cloudfront.net/docs) |
+| Project | Kind | What it does | Status |
+|---|---|---|---|
+| [data-simulator-api](https://github.com/amcaughan-personal/data-simulator-api) | Demo | Describe your columns and how they're distributed, and get realistic rows or an endless stream, with labelled anomalies. The same request and seed always return the same data | [Live](https://dugofbkmzxbl.cloudfront.net/docs) |
 
 ### AI tooling
 
 `Python` `Bedrock` `vLLM` `Ollama` `GPUs on EC2`
 
-| Project | What it does | Status |
-|---|---|---|
-| [self-hosted-ai](https://github.com/amcaughan-personal/self-hosted-ai) | Run any AI agent on any model by changing one flag: Bedrock, another company's API, a laptop, or an open model on a rented GPU that deletes itself when idle | In use |
+| Project | Kind | What it does | Status |
+|---|---|---|---|
+| [self-hosted-ai](https://github.com/amcaughan-personal/self-hosted-ai) | Personal | Run any AI agent on any model by changing one flag: Bedrock, another company's API, a laptop, or an open model on a rented GPU that deletes itself when idle | In use |
 
 ### CI/CD and developer experience
 
 `GitHub Actions` `OIDC` `Docker` `Checkov` `Trivy` `Gitleaks`
 
-| Project | What it does | Status |
-|---|---|---|
-| [shared-workflows](https://github.com/amcaughan-personal/shared-workflows) | Reusable CI for every repository: Terraform plans and applies, tests, security scans, Kubernetes checks | In use |
-| [dev-environment](https://github.com/amcaughan-personal/dev-environment) | The dev container every project starts from, my dotfiles, and guides for coding agents | In use |
-| [repo-template](https://github.com/amcaughan-personal/repo-template) | The starting point for new repositories | In use |
+| Project | Kind | What it does | Status |
+|---|---|---|---|
+| [shared-workflows](https://github.com/amcaughan-personal/shared-workflows) | Personal | Reusable CI for every repository: Terraform plans and applies, tests, security scans, Kubernetes checks | In use |
+| [dev-environment](https://github.com/amcaughan-personal/dev-environment) | Personal | The dev container every project starts from, my dotfiles, and guides for coding agents | In use |
+| [repo-template](https://github.com/amcaughan-personal/repo-template) | Personal | The starting point for new repositories | In use |
 
 ## How I work
 
